@@ -1,0 +1,61 @@
+{% from '_icons.html' import icon %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <title>Đăng nhập · EduSecure</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css?v=54899a9e7e50">
+    <script src="/static/js/ui.js?v=31c14f2cf859" defer></script>
+    <script src="/static/js/login.js?v=dbefd00d7013" defer></script>
+</head>
+<body class="auth-page">
+<main class="auth-layout">
+    <section class="auth-story" aria-label="Giới thiệu EduSecure">
+        <div class="brand"><span class="brand-icon">{{ icon('shield') }}</span><span><strong>Edu<span>Secure</span></strong><small>STUDENT DATA PROTECTION</small></span></div>
+        <div class="auth-story-copy">
+            <div class="auth-kicker">AN TOÀN DỮ LIỆU · VỮNG TIN KẾT NỐI</div>
+            <h2>Dữ liệu được bảo vệ.<br><span>Niềm tin được giữ gìn.</span></h2>
+            <p>Nền tảng quản lý và mã hóa thông tin người học. Bảo vệ từng hồ sơ, kiểm soát từng quyền truy cập.</p>
+            <div class="auth-art" aria-hidden="true">
+                <svg viewBox="0 0 400 250" fill="none">
+                    <defs><linearGradient id="shieldFill" x1="150" y1="40" x2="260" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#27589a"/><stop offset="1" stop-color="#152744"/></linearGradient></defs>
+                    <ellipse cx="200" cy="130" rx="165" ry="95" stroke="#365781" stroke-dasharray="3 8"/>
+                    <ellipse cx="200" cy="130" rx="120" ry="65" stroke="#294c78"/>
+                    <path d="M63 88h68m138 84h68M74 183h65m123-107h64" stroke="#39618e" stroke-dasharray="4 4"/>
+                    <rect x="36" y="61" width="62" height="53" rx="10" fill="#182d4c" stroke="#35567c"/>
+                    <path d="M52 76h30m-30 10h22m-22 10h15" stroke="#7194bb" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="304" y="146" width="62" height="53" rx="10" fill="#182d4c" stroke="#35567c"/>
+                    <ellipse cx="335" cy="161" rx="14" ry="5" stroke="#78b6d5"/><path d="M321 161v20c0 7 28 7 28 0v-20m-28 10c0 7 28 7 28 0" stroke="#78b6d5"/>
+                    <path d="m200 44-65 24v57c0 43 31 71 65 88 34-17 65-45 65-88V68l-65-24Z" fill="url(#shieldFill)" stroke="#568ac4" stroke-width="1.5"/>
+                    <path d="m200 57-53 20v49c0 35 24 60 53 76 29-16 53-41 53-76V77l-53-20Z" stroke="#638fc533"/>
+                    <rect x="177" y="115" width="46" height="39" rx="8" fill="#7dbedd" fill-opacity=".13" stroke="#83ceec" stroke-width="2"/>
+                    <path d="M185 115v-13a15 15 0 0 1 30 0v13" stroke="#83ceec" stroke-width="3"/><circle cx="200" cy="132" r="4" fill="#a5e6fa"/><path d="M200 136v6" stroke="#a5e6fa" stroke-width="2"/>
+                    <circle cx="74" cy="183" r="5" fill="#1e3654" stroke="#58b8dc"/><circle cx="326" cy="76" r="5" fill="#1e3654" stroke="#58b8dc"/>
+                </svg>
+            </div>
+            <div class="auth-technologies"><span>AES-256-GCM</span><span>HASHICORP VAULT</span><span>GOOGLE AUTHENTICATOR</span></div>
+        </div>
+        <div class="auth-story-footer"><span>Nghiên cứu khoa học · Huy Thuận Phước</span><span>EduSecure v1.0</span></div>
+    </section>
+    <section class="auth-form-area" aria-labelledby="loginTitle">
+        <div class="login-card">
+            <div class="brand auth-mobile-brand"><span class="brand-icon">{{ icon('shield') }}</span><span><strong>Edu<span>Secure</span></strong><small>STUDENT DATA PROTECTION</small></span></div>
+            <div class="auth-form-icon">{{ icon('lock') }}</div>
+            <h1 id="loginTitle">Chào mừng trở lại</h1>
+            <p class="auth-subtitle">Đăng nhập để truy cập không gian làm việc<br>và quản lý dữ liệu người học.</p>
+            <div id="errorMessage" class="auth-error" role="alert" hidden></div>
+            <form id="loginForm">
+                <div class="form-group"><label for="username">Tên đăng nhập</label><div class="input-icon-wrap">{{ icon('user') }}<input id="username" name="username" type="text" placeholder="Nhập tên đăng nhập" autocomplete="username" maxlength="50" required></div></div>
+                <div class="form-group"><label for="password">Mật khẩu</label><div class="input-icon-wrap">{{ icon('lock') }}<input id="password" name="password" type="password" placeholder="Nhập mật khẩu của bạn" autocomplete="current-password" required></div></div>
+                <button class="btn btn-primary auth-submit" type="submit" id="loginButton"><span>Đăng nhập</span>{{ icon('arrow') }}</button>
+            </form>
+            <div class="auth-note">{{ icon('shield') }}<span>Tài khoản bật xác thực hai lớp sẽ được chuyển đến bước xác minh Google Authenticator.</span></div>
+            <p class="auth-bottom">Hệ thống mã hóa và bảo vệ dữ liệu người học<br>Chỉ sử dụng hồ sơ và dữ liệu giả lập.</p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% from '_icons.html' import icon %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <title>{{ page_title }} · EduSecure</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css?v=54899a9e7e50">
+    <script src="/static/js/ui.js?v=31c14f2cf859" defer></script>
+    {% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}">
+<a href="#mainContent" class="skip-link">Đến nội dung chính</a>
+<div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="/" aria-label="EduSecure — Tổng quan">
+            <span class="brand-icon">{{ icon('shield') }}</span>
+            <span><strong>Edu<span>Secure</span></strong><small>STUDENT DATA PROTECTION</small></span>
+        </a>
+        <p class="menu-title">KHÔNG GIAN QUẢN TRỊ</p>
+        <nav class="menu" aria-label="Quản lý hệ thống">
+            <a href="/" class="menu-item {{ 'active' if page == 'index' }}" {% if page == 'index' %}aria-current="page"{% endif %}>{{ icon('grid') }}<span>Tổng quan & hồ sơ</span></a>
+            <p class="menu-title menu-section">BẢO MẬT DỮ LIỆU</p>
+            <a href="/keys" data-admin-nav class="menu-item {{ 'active' if page == 'keys' }}" {% if page == 'keys' %}aria-current="page"{% endif %}>{{ icon('key') }}<span>Quản lý khóa</span></a>
+            <a href="/security" data-admin-nav class="menu-item {{ 'active' if page == 'security' }}" {% if page == 'security' %}aria-current="page"{% endif %}>{{ icon('shield') }}<span>Kiểm thử bảo mật</span></a>
+            <a href="/alerts" data-admin-nav class="menu-item {{ 'active' if page == 'alerts' }}" {% if page == 'alerts' %}aria-current="page"{% endif %}>{{ icon('alert') }}<span>Cảnh báo bảo mật</span></a>
+            <p class="menu-title menu-section" data-admin-nav>QUẢN TRỊ</p>
+            <a href="/viewers" data-admin-nav class="menu-item {{ 'active' if page == 'viewers' }}" {% if page == 'viewers' %}aria-current="page"{% endif %}>{{ icon('users') }}<span>Tài khoản Viewer</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-info">{{ icon('lock') }}<div><strong>Bảo vệ từ thiết kế</strong><small>AES-256-GCM · Vault Transit</small></div></div>
+            <div class="sidebar-footer"><span>EduSecure <span class="version-label">v1.0</span></span><small>Nghiên cứu khoa học<br>Huy Thuận Phước</small></div>
+        </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Đóng menu" hidden></button>
+    <main class="main" id="mainContent" tabindex="-1">
+        <header class="topbar">
+            <div class="topbar-leading">
+                <button type="button" class="icon-button menu-toggle" id="menuToggle" aria-controls="sidebar" aria-expanded="true" aria-label="Ẩn menu" title="Ẩn menu">{{ icon('menu') }}</button>
+                <div class="breadcrumb"><span>Không gian làm việc</span><span aria-hidden="true">/</span><strong>{{ page_title }}</strong></div>
+            </div>
+            <div class="user-actions"><div class="user-avatar" aria-hidden="true">{{ icon('user') }}</div><span id="currentUser" class="current-user" aria-live="polite">Đang xác thực…</span><span class="topbar-divider"></span><button type="button" id="logoutBtn" class="btn btn-ghost" title="Đăng xuất">{{ icon('logout') }}<span>Đăng xuất</span></button></div>
+        </header>
+        <section class="content">
+            <div class="section-eyebrow">{{ eyebrow | default('EDUSECURE PLATFORM') }}</div>
+            {% block content %}{% endblock %}
+            <footer class="content-footer"><span>EduSecure · Hệ thống bảo vệ dữ liệu người học</span><span>Envelope Encryption / AES-256-GCM</span></footer>
+        </section>
+    </main>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

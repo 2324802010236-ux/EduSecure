@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set page = "security" %}
+{% set page_title = "Kiểm thử bảo mật" %}
+{% set eyebrow = "SECURITY OPERATIONS" %}
+{% block content %}
+<div class="page-heading">
+        <div><h1>Kiểm thử bảo mật</h1><p>Theo dõi sự kiện bảo mật và các kịch bản kiểm thử EduSecure.</p></div>
+        <div class="actions">
+          <a href="/" class="btn btn-light">← Hồ sơ sinh viên</a>
+          <button type="button" class="btn btn-primary" id="refreshBtn">Làm mới nhật ký</button>
+        </div>
+      </div>
+      <div id="message" class="message" role="status">Đang tải nhật ký từ PostgreSQL...</div>
+      <div class="security-grid">
+        <div class="security-card"><div class="stat-icon ">{{ icon('activity') }}</div><span>Nhật ký được tải</span><strong id="eventTotal">--</strong><small>Tối đa 100 sự kiện mới nhất</small></div>
+        <div class="security-card"><div class="stat-icon green">{{ icon('shield') }}</div><span>Thành công</span><strong id="successTotal">--</strong><small>Trong những sự kiện được tải</small></div>
+        <div class="security-card"><div class="stat-icon amber">{{ icon('alert') }}</div><span>Đăng nhập thất bại</span><strong id="failedLoginTotal">--</strong><small>LOGIN / FAILED</small></div>
+        <div class="security-card"><div class="stat-icon red">{{ icon('lock') }}</div><span>Yêu cầu bị từ chối</span><strong id="deniedTotal">--</strong><small>DENIED, gồm giới hạn đăng nhập</small></div>
+      </div>
+      <div class="security-panel">
+        <h2>Nhật ký hoạt động (Audit Log)</h2>
+        <p>Bảng hiển thị tối đa 100 sự kiện gần nhất từ PostgreSQL. Không chứa mật khẩu, Vault Token, DEK hoặc dữ liệu đã giải mã.</p>
+        <div class="security-toolbar">
+          <input id="searchLogs" type="search" placeholder="Tìm tài khoản, hành động, MSSV...">
+          <select id="filterOutcome" aria-label="Lọc kết quả">
+            <option value="">Tất cả kết quả</option>
+            <option value="SUCCESS">Thành công</option>
+            <option value="FAILED">Thất bại</option>
+            <option value="DENIED">Bị từ chối</option>
+          </select>
+          <select id="filterAction" aria-label="Lọc hoạt động"><option value="">Tất cả hoạt động</option></select>
+        </div>
+        <div class="security-table-wrap">
+          <table class="security-table">
+            <thead><tr><th scope="col">Thời gian</th><th scope="col">Tài khoản</th><th scope="col">Hoạt động</th><th scope="col">Kết quả</th><th scope="col">Hồ sơ</th><th scope="col">Mã lý do</th></tr></thead>
+            <tbody id="logRows"><tr><td colspan="6">Đang tải dữ liệu...</td></tr></tbody>
+          </table>
+        </div>
+        <p id="visibleCount" class="small-hint">Chưa có dữ liệu.</p>
+      </div>
+      <div class="security-panel">
+        <h2>Các bài kiểm thử bảo mật</h2>
+        <p>Các kịch bản dưới đây cần chạy và xác minh trong Terminal. Trang này chỉ hiển thị nhật ký thực tế, không tự chạy kiểm thử hoặc suy đoán kết quả.</p>
+        <div class="test-grid">
+          <div class="test-item">
+            <span class="badge neutral">Chưa kiểm thử</span>
+            <h3>Toàn vẹn AES-GCM</h3>
+            <p>Kiểm tra khả năng phát hiện thay đổi bản mã, nonce và AAD.</p>
+            <code>python test_tampering.py</code>
+          </div>
+          <div class="test-item">
+            <span class="badge neutral">Chưa kiểm thử</span>
+            <h3>Xác thực và phân quyền</h3>
+            <p>Kiểm tra phạm vi truy cập của Guest, Viewer và Admin.</p>
+            <code>python test_access_control.py</code>
+          </div>
+          <div class="test-item">
+            <span class="badge neutral">Chưa kiểm thử</span>
+            <h3>Giới hạn đăng nhập</h3>
+            <p>Kiểm tra việc tạm khóa xác thực sau nhiều lần nhập sai.</p>
+            <code>python test_login_lockout.py</code>
+          </div>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Phạm vi kiểm thử</strong>
+        <p>Nhật ký là bằng chứng hỗ trợ kiểm tra hoạt động trong môi trường lab. Các phép thử chưa phải một đợt đánh giá xâm nhập độc lập hoặc chứng nhận an toàn cho môi trường thực tế.</p>
+      </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/security.js?v=cc07999f579d" defer></script>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% set page = "index" %}
+{% set page_title = "Tổng quan & hồ sơ" %}
+{% set eyebrow = "TỔNG QUAN HỆ THỐNG" %}
+{% block content %}
+<div class="page-heading">
+                <div>
+                    <h1>Quản lý hồ sơ sinh viên</h1>
+                    <p>Một không gian quản lý. Bảo vệ từng thông tin người học.</p>
+                </div>
+                <div class="actions" id="adminActions" style="display:none">
+                    <a href="/api/excel-template" class="btn btn-light">↓ Excel mẫu</a>
+                    <button type="button" class="btn btn-light" id="importExcelBtn">↑ Nhập Excel</button>
+                    <button type="button" class="btn btn-primary" id="openAddModal">+ Thêm hồ sơ</button>
+                </div>
+                <input type="file" id="excelFile" accept=".xlsx" hidden>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">{{ icon('users') }}</div>
+                    <span>Tổng số hồ sơ</span>
+                    <strong id="totalStudents">—</strong>
+                    <small>Được lưu trong PostgreSQL</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">{{ icon('shield') }}</div>
+                    <span>Hồ sơ đã mã hóa</span>
+                    <strong id="encryptedStudents">—</strong>
+                    <small>AES-256-GCM: điện thoại và địa chỉ</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon cyan">{{ icon('key') }}</div>
+                    <span>Cơ chế bảo vệ khóa</span>
+                    <strong class="vault-status">Envelope Encryption</strong>
+                    <small>DEK riêng cho mỗi hồ sơ · KEK trong Vault</small>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Danh sách hồ sơ sinh viên</h2>
+                        <p>Thông tin nhạy cảm được ẩn trong danh sách.</p>
+                    </div>
+                    <div class="actions"><input type="search" id="searchInput" class="search-input" placeholder="Tìm MSSV hoặc họ tên..."><button type="button" class="btn btn-light" id="reloadStudentsBtn" title="Tải lại danh sách hồ sơ">↻ Làm mới</button></div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Mã sinh viên</th>
+                                <th scope="col">Họ và tên</th>
+                                <th scope="col">Số điện thoại</th>
+                                <th scope="col">Địa chỉ</th>
+                                <th scope="col">Trạng thái</th>
+                                <th scope="col">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <tr><td colspan="6" class="empty">Đang tải dữ liệu...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer"><span id="studentVisibleCount" aria-live="polite">Đang tải danh sách…</span><span>Dữ liệu nhạy cảm được che</span></div>
+            </div>
+            <div class="notice">
+                <strong>Trạng thái bảo mật EduSecure</strong>
+                <p>Người dùng phải đăng nhập để truy cập hồ sơ. Viewer chỉ được xem danh sách đã che dữ liệu. Admin được thêm, xóa, nhập Excel và yêu cầu giải mã.</p>
+                <p>Số điện thoại và địa chỉ được mã hóa bằng AES-256-GCM. Mỗi hồ sơ có DEK riêng, được bảo vệ bằng KEK trong Vault Transit. Trang Quản lý khóa cho phép Admin xem trạng thái KEK và số lượng DEK theo phiên bản.</p>
+            </div>
+{% endblock %}
+{% block scripts %}
+<div class="modal-overlay" id="studentModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h2 id="modalTitle">Thêm hồ sơ sinh viên</h2>
+            <button type="button" class="close-btn" id="closeModal" aria-label="Đóng">×</button>
+        </div>
+        <p class="modal-description">Hồ sơ sẽ được mã hóa trước khi lưu vào PostgreSQL.</p>
+        <form id="studentForm">
+            <div class="form-group">
+                <label for="studentId">Mã sinh viên</label>
+                <input type="text" id="studentId" placeholder="SV005" maxlength="30" required>
+            </div>
+            <div class="form-group">
+                <label for="studentName">Họ và tên</label>
+                <input type="text" id="studentName" placeholder="Nguyễn Văn E" maxlength="100" required>
+            </div>
+            <div class="form-group">
+                <label for="studentPhone">Số điện thoại</label>
+                <input type="tel" id="studentPhone" placeholder="0901234567" pattern="0[0-9]{9}" maxlength="10" required>
+            </div>
+            <div class="form-group">
+                <label for="studentAddress">Địa chỉ liên hệ</label>
+                <input type="text" id="studentAddress" placeholder="Đồng Nai" maxlength="200" required>
+            </div>
+            <p class="form-note">Chỉ sử dụng dữ liệu sinh viên giả lập.</p>
+            <div class="form-actions">
+                <button type="button" class="btn btn-light" id="cancelModal">Hủy</button>
+                <button type="submit" class="btn btn-primary" id="saveStudentBtn">Mã hóa và lưu hồ sơ</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="/static/js/app.js?v=a6db49f036a6" defer></script>
+{% endblock %}

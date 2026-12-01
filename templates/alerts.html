@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% set page = "alerts" %}
+{% set page_title = "Cảnh báo bảo mật" %}
+{% set eyebrow = "SECURITY MONITORING" %}
+{% block content %}
+<div class="page-heading">
+                <div>
+                    <h1>Cảnh báo bảo mật</h1>
+                    <p>
+                        Theo dõi các sự kiện đáng chú ý
+                        từ nhật ký EduSecure.
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <a href="/security" class="btn btn-light">
+                        Nhật ký bảo mật
+                    </a>
+
+                    <button type="button"
+                            id="refreshBtn"
+                            class="btn btn-primary">
+                        Làm mới
+                    </button>
+                </div>
+            </div>
+
+            <div class="alert-message" id="message" role="status">
+                Đang tải cảnh báo từ Audit Log...
+            </div>
+
+            <div class="alert-grid">
+
+                <div class="alert-card"><div class="stat-icon ">{{ icon('alert') }}</div>
+                    <span>Tổng cảnh báo</span>
+                    <strong id="totalAlerts">--</strong>
+                    <small>Trong nhật ký được tải</small>
+                </div>
+
+                <div class="alert-card"><div class="stat-icon green">{{ icon('user') }}</div>
+                    <span>Đăng nhập sai</span>
+                    <strong id="loginFailed">--</strong>
+                    <small>LOGIN / FAILED</small>
+                </div>
+
+                <div class="alert-card"><div class="stat-icon amber">{{ icon('shield') }}</div>
+                    <span>Truy cập bị từ chối</span>
+                    <strong id="accessDenied">--</strong>
+                    <small>ACCESS_DENIED</small>
+                </div>
+
+                <div class="alert-card"><div class="stat-icon red">{{ icon('lock') }}</div>
+                    <span>Khóa đăng nhập</span>
+                    <strong id="loginLocked">--</strong>
+                    <small>LOGIN_LOCK</small>
+                </div>
+
+                <div class="alert-card"><div class="stat-icon cyan">{{ icon('key') }}</div>
+                    <span>OTP không hợp lệ</span>
+                    <strong id="mfaFailed">--</strong>
+                    <small>MFA_VERIFY / FAILED</small>
+                </div>
+
+                <div class="alert-card"><div class="stat-icon red">{{ icon('lock') }}</div>
+                    <span>Khóa xác thực OTP</span>
+                    <strong id="mfaLocked">--</strong>
+                    <small>MFA_LOCK</small>
+                </div>
+
+            </div>
+
+            <section class="alert-panel" aria-labelledby="distributionTitle">
+                <h2 id="distributionTitle">Phân bố cảnh báo</h2>
+                <p>Tổng hợp theo loại sự kiện trong tối đa 100 nhật ký gần nhất, không phải toàn bộ lịch sử.</p>
+                <div id="alertDistribution" class="distribution" role="img" aria-label="Chưa tải dữ liệu phân bố cảnh báo">Đang tải dữ liệu…</div>
+            </section>
+            <section class="alert-panel">
+                <h2>Chi tiết cảnh báo</h2>
+
+                <p style="color:#64748b">
+                    Hiển thị các sự kiện đáng chú ý
+                    trong tối đa 100 nhật ký mới nhất.
+                </p>
+
+                <div class="alert-toolbar">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Tìm tài khoản, hoạt động, mã lý do..."
+                    >
+
+                    <select id="categoryFilter" aria-label="Lọc loại cảnh báo">
+                        <option value="ALL">Tất cả cảnh báo</option>
+                        <option value="LOGIN_FAILED">Đăng nhập sai</option>
+                        <option value="ACCESS_DENIED">Truy cập bị từ chối</option>
+                        <option value="LOGIN_LOCK">Khóa đăng nhập</option>
+                        <option value="MFA_FAILED">OTP không hợp lệ</option>
+                        <option value="MFA_LOCK">Khóa OTP</option>
+                    </select>
+                </div>
+
+                <div class="alert-table-container">
+                    <table class="alert-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Thời gian</th>
+                                <th scope="col">Tài khoản</th>
+                                <th scope="col">Cảnh báo</th>
+                                <th scope="col">Hoạt động</th>
+                                <th scope="col">Kết quả</th>
+                                <th scope="col">Mã lý do</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alertRows">
+                            <tr>
+                                <td colspan="6">
+                                    Đang tải dữ liệu...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="countMessage"
+                   style="color:#64748b;margin-top:16px">
+                </p>
+            </section>
+
+            <div class="notice">
+                <strong>Giám sát bảo mật EduSecure</strong>
+
+                <p>
+                    Dashboard tổng hợp các sự kiện đăng nhập
+                    thất bại, truy cập bị từ chối và khóa xác thực.
+                    Số liệu được lấy từ PostgreSQL thông qua
+                    API Audit Log của EduSecure.
+                </p>
+
+                <p>
+                    Các cảnh báo có thể phát sinh từ bài kiểm thử
+                    trong môi trường lab, không nhất thiết là
+                    tấn công thực tế.
+                </p>
+            </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/alerts.js?v=d68682d3efd3" defer></script>
+{% endblock %}

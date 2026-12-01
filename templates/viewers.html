@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% set page = "viewers" %}
+{% set page_title = "Tài khoản Viewer" %}
+{% set eyebrow = "IDENTITY & ACCESS" %}
+{% block content %}
+<div class="page-heading">
+                <div>
+                    <h1>Quản lý tài khoản Viewer</h1>
+                    <p>
+                        Cấp, khóa, mở khóa và xóa
+                        tài khoản người dùng Viewer.
+                    </p>
+                </div>
+
+                <a href="/" class="btn btn-light">
+                    ← Quay lại
+                </a>
+            </div>
+
+
+            <!-- THONG BAO -->
+            <div id="message" class="account-message" role="status">
+                Đang kiểm tra quyền quản trị...
+            </div>
+
+
+            <div class="account-grid">
+
+                <!-- TAO TAI KHOAN -->
+                <section class="account-panel">
+
+                    <h2>Tạo tài khoản Viewer</h2>
+
+                    <p>
+                        Tạo tài khoản mới với quyền Viewer.
+                        Mật khẩu được băm bằng Argon2id
+                        trước khi lưu vào PostgreSQL.
+                    </p>
+
+                    <form id="viewerForm">
+
+                        <div class="account-field">
+                            <label for="username">
+                                Tên đăng nhập
+                            </label>
+
+                            <input
+                                id="username"
+                                type="text"
+                                placeholder="viewer_phongdaotao"
+                                minlength="4"
+                                maxlength="30"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+
+                        <div class="account-field">
+                            <label for="password">
+                                Mật khẩu
+                            </label>
+
+                            <input
+                                id="password"
+                                type="password"
+                                minlength="12"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <meter id="passwordStrength" class="password-meter" min="0" max="4" low="2" high="3" optimum="4" value="0" aria-label="Độ mạnh mật khẩu"></meter>
+                        <p id="strengthLabel" aria-live="polite">Chưa nhập mật khẩu</p>
+                        <div class="account-field">
+                            <label for="confirmPassword">
+                                Nhập lại mật khẩu
+                            </label>
+
+                            <input
+                                id="confirmPassword"
+                                type="password"
+                                minlength="12"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="account-actions">
+                            <button
+                                type="button"
+                                class="btn btn-light"
+                                id="generateBtn">
+                                Tạo mật khẩu mạnh
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-light"
+                                id="copyBtn">
+                                Sao chép mật khẩu
+                            </button>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="createBtn">
+                            + Tạo tài khoản Viewer
+                        </button>
+
+                    </form>
+                </section>
+
+
+                <!-- QUAN LY TAI KHOAN -->
+                <section class="account-panel">
+
+                    <h2>Danh sách tài khoản Viewer</h2>
+
+                    <p>
+                        Tổng cộng:
+                        <strong id="viewerCount">—</strong>
+                        tài khoản.
+                    </p>
+
+                    <div class="account-actions">
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            id="refreshBtn">
+                            Làm mới danh sách
+                        </button>
+                    </div>
+
+                    <div class="account-field"><label for="viewerSearch">Tìm tài khoản</label><input id="viewerSearch" type="search" placeholder="Nhập tên tài khoản Viewer…"></div>
+
+                    <div class="account-table-container">
+                        <table class="account-table">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tài khoản</th>
+                                    <th scope="col">Vai trò</th>
+                                    <th scope="col">Trạng thái</th>
+                                    <th scope="col">Hành động</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="viewerRows">
+                                <tr>
+                                    <td colspan="4">
+                                        Đang tải danh sách...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                    <p class="small-hint">Trên màn hình nhỏ, cuộn ngang bảng để xem đầy đủ thao tác.</p>
+
+                </section>
+            </div>
+
+
+            <!-- GHI CHU BAO MAT -->
+            <div class="security-note">
+
+                <strong>
+                    Nguyên tắc quản lý tài khoản
+                </strong>
+
+                <p>
+                    <strong>Khóa:</strong>
+                    Tài khoản không thể tiếp tục sử dụng
+                    các chức năng yêu cầu đăng nhập.
+                    Thông tin tài khoản vẫn được lưu lại.
+                </p>
+
+                <p>
+                    <strong>Mở khóa:</strong>
+                    Khôi phục quyền đăng nhập cho Viewer.
+                </p>
+
+                <p>
+                    <strong>Xóa:</strong>
+                    Xóa tài khoản Viewer khỏi cơ sở dữ liệu.
+                    Nhật ký Audit Log đã ghi nhận vẫn được giữ.
+                </p>
+
+                <p>
+                    Các thao tác quản trị đều yêu cầu
+                    quyền Admin và CSRF Token hợp lệ.
+                </p>
+
+            </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/viewers.js?v=db085e1f06ba" defer></script>
+{% endblock %}

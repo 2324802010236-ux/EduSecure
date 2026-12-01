@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set page = "keys" %}
+{% set page_title = "Quản lý khóa" %}
+{% set eyebrow = "KEY MANAGEMENT" %}
+{% block content %}
+<div class="page-heading">
+                <div>
+                    <h1>Quản lý khóa mã hóa</h1>
+                    <p>Theo dõi phiên bản KEK và trạng thái bảo vệ khóa DEK.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-light" href="/">← Quay lại hồ sơ</a>
+                    <button type="button" id="refreshBtn" class="btn btn-primary">Làm mới dữ liệu</button>
+                </div>
+            </div>
+            <div id="keyMessage" class="key-message" role="status">Đang kết nối HashiCorp Vault và PostgreSQL...</div>
+            <div class="key-grid">
+                <div class="key-card">
+                    <div class="stat-icon green">{{ icon('activity') }}</div>
+                    <span>Trạng thái Vault</span>
+                    <strong id="vaultStatus" class="connection-status">Đang kiểm tra</strong>
+                    <small>Vault Transit Secrets Engine</small>
+                </div>
+                <div class="key-card">
+                    <div class="stat-icon">{{ icon('key') }}</div>
+                    <span>Phiên bản KEK mới nhất</span>
+                    <strong id="latestVersion">--</strong>
+                    <small>Khóa edusecure-kek</small>
+                </div>
+                <div class="key-card">
+                    <div class="stat-icon cyan">{{ icon('database') }}</div>
+                    <span>Tổng hồ sơ trong PostgreSQL</span>
+                    <strong id="totalStudents">--</strong>
+                    <small>Hồ sơ sinh viên hiện tại</small>
+                </div>
+            </div>
+            <div class="key-panel">
+                <h2>Thông tin khóa KEK</h2>
+                <p>Dữ liệu được đọc từ Vault, không hiển thị nội dung khóa bí mật.</p>
+                <div class="key-detail"><span>Tên khóa</span><strong id="keyName">--</strong></div>
+                <div class="key-detail"><span>Loại khóa</span><strong id="keyType">--</strong></div>
+                <div class="key-detail"><span>Phiên bản mới nhất</span><strong id="keyLatest">--</strong></div>
+                <div class="key-detail"><span>Phiên bản tối thiểu được giải mã</span><strong id="minimumVersion">--</strong></div>
+            </div>
+            <div class="key-panel">
+                <h2>Thống kê DEK theo phiên bản KEK</h2>
+                <p>Thống kê dựa trên tiền tố <code>vault:vN:</code> của cột <code>wrapped_dek</code> trong PostgreSQL.</p>
+                <div id="versionChart">Chưa có dữ liệu.</div>
+            </div>
+            <div class="notice">
+                <strong>Nguyên tắc quản lý khóa</strong>
+                <p>Vault quản lý KEK và cung cấp dịch vụ tạo, giải bọc, Rewrap DEK. PostgreSQL lưu bản mã dữ liệu, nonce và DEK đã bọc. Trang này chỉ đọc trạng thái hệ thống.</p>
+                <p>Việc xoay vòng KEK và Rewrap DEK vẫn thực hiện theo quy trình quản trị đã kiểm thử. Chưa có chức năng xoay khóa trực tiếp từ giao diện này.</p>
+            </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/keys.js?v=4ff79b2becaa" defer></script>
+{% endblock %}

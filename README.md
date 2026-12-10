@@ -407,3 +407,27 @@ Các thành viên thực hiện công việc trên nhánh riêng, tạo commit b
 - Cloudflare Tunnel: https://developers.cloudflare.com/cloudflare-one/
 - Pytest: https://docs.pytest.org/
 - GitHub Actions: https://docs.github.com/en/actions
+
+
+### Kết quả kiểm thử thực tế
+
+Ngày 10/12/2026, nhóm thực hiện kiểm thử toàn bộ mã nguồn
+sau khi hợp nhất các Pull Request.
+
+- Python: 3.12.10.
+- Pytest: 9.2.0.
+- Tổng số bài kiểm thử: 31.
+- Thành công: 31/31.
+- Thất bại: 0.
+- Tỷ lệ thành công: 100%.
+- Thời gian thực hiện trên Windows: 2,57 giây.
+
+Kết quả: 31 passed, 1 warning in 2.57s.
+
+GitHub Actions CI cũng đã được tích hợp để tự động chạy
+kiểm thử khi tạo Pull Request hoặc cập nhật nhánh main.
+
+## Khai báo sử dụng AI
+
+Xem tại [AI_USE.md](AI_USE.md).
+
